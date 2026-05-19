@@ -1,6 +1,32 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { AnimSection } from "../hooks";
 import { STATS } from "../data";
+
+function CounterNum({ target, suffix = "" }) {
+  const [val, setVal] = useState(0);
+  const ref = useRef();
+  const started = useRef(false);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !started.current) {
+        started.current = true;
+        const num = parseFloat(target);
+        const steps = 40;
+        let step = 0;
+        const timer = setInterval(() => {
+          step++;
+          setVal(Math.round((num * step) / steps * 10) / 10);
+          if (step >= steps) clearInterval(timer);
+        }, 30);
+      }
+    }, { threshold: 0.5 });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [target]);
+
+  return <span ref={ref}>{val}{suffix}</span>;
+}
 
 export default function HeroSection() {
   const [typed, setTyped] = useState("");
@@ -8,229 +34,85 @@ export default function HeroSection() {
 
   useEffect(() => {
     let i = 0;
-    const t = setInterval(() => {
-      i++;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) clearInterval(t);
-    }, 55);
-    return () => clearInterval(t);
+    const delay = setTimeout(() => {
+      const t = setInterval(() => {
+        i++;
+        setTyped(full.slice(0, i));
+        if (i >= full.length) clearInterval(t);
+      }, 55);
+      return () => clearInterval(t);
+    }, 600);
+    return () => clearTimeout(delay);
   }, []);
 
   return (
-    <section
-      id="about"
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: "0 clamp(24px, 8vw, 120px)",
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
-      {/* Glow bg */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "radial-gradient(ellipse 70% 55% at 75% 35%, #00D4AA07 0%, transparent 60%), radial-gradient(ellipse 45% 40% at 15% 75%, #7C6FFF07 0%, transparent 60%)",
-          pointerEvents: "none",
-        }}
-      />
+    <section id="about" className="hero">
       {/* Floating code */}
-      <div
-        style={{
-          position: "absolute",
-          top: 100,
-          right: "clamp(24px, 8vw, 100px)",
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 12,
-          color: "#00D4AA1A",
-          lineHeight: 2.2,
-          userSelect: "none",
-          textAlign: "right",
-        }}
-      >
+      <div className="code-float">
         {[
-          "class EslamGhazy : Developer {",
-          '  val exp = "7+ years"',
-          "  val stack = listOf(",
-          '    "Android", "KMP", "Backend"',
-          "  )",
-          "  fun build() = ship()",
-          "}",
-        ].map((l, i) => (
-          <div key={i}>{l}</div>
+          [<><span className="kw">class</span> <span className="fn">EslamGhazy</span> : Developer {"{"}</>],
+          [<><span className="kw">  val</span> exp = <span className="str">"7+ years"</span></>],
+          [<><span className="kw">  val</span> stack = listOf(</>],
+          [<><span className="str">    "Android"</span>, <span className="str">"KMP"</span></>],
+          [<><span className="str">    "Backend"</span></>],
+          [<>  )</>],
+          [<><span className="kw">  fun</span> <span className="fn">build</span>() = ship()</>],
+          [<>{"}"}</>],
+          [<><span className="cm">// currently @ Three Pillars</span></>],
+        ].map((line, i) => (
+          <div key={i}>{line}</div>
         ))}
       </div>
 
       <AnimSection delay={0}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
-          <div
-            style={{
-              width: 8,
-              height: 8,
-              borderRadius: "50%",
-              background: "#00D4AA",
-              boxShadow: "0 0 10px #00D4AA",
-            }}
-          />
-          <span
-            style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              color: "#00D4AA",
-              fontSize: 13,
-              letterSpacing: 2,
-            }}
-          >
+        <div className="hero-badge">
+          <div className="hero-badge-dot" />
+          <span style={{ fontFamily: "var(--ff-mono)", fontSize: 12, color: "var(--teal)", letterSpacing: 2 }}>
             ESLAM ALAA ELDIN GHAZY
           </span>
         </div>
       </AnimSection>
 
-      <AnimSection delay={100}>
-        <h1
-          style={{
-            fontSize: "clamp(36px, 6.5vw, 76px)",
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: 700,
-            margin: "0 0 6px",
-            lineHeight: 1.1,
-            color: "#F0EEE8",
-          }}
-        >
-          Engineering apps
-          <br />
-          <span style={{ WebkitTextStroke: "1.5px #00D4AA", color: "transparent" }}>
-            built to last.
-          </span>
+      <AnimSection delay={120}>
+        <h1 className="hero-title">
+          Engineering apps<br />
+          <span className="outline">built to last.</span>
         </h1>
       </AnimSection>
 
-      <AnimSection delay={180}>
-        <div
-          style={{
-            fontSize: "clamp(15px, 2vw, 20px)",
-            color: "#6B6B7A",
-            fontFamily: "'JetBrains Mono', monospace",
-            margin: "14px 0 28px",
-            minHeight: 28,
-          }}
-        >
-          <span style={{ color: "#8B8B99" }}>{typed}</span>
-          <span style={{ animation: "blink 1s step-end infinite", color: "#00D4AA" }}>|</span>
+      <AnimSection delay={240}>
+        <div className="hero-subtitle">
+          {typed}<span className="hero-cursor">|</span>
         </div>
       </AnimSection>
 
-      <AnimSection delay={260}>
-        <p
-          style={{
-            fontSize: 16,
-            color: "#BBBBC8",
-            maxWidth: 540,
-            lineHeight: 1.8,
-            marginBottom: 36,
-          }}
-        >
+      <AnimSection delay={360}>
+        <p className="hero-desc">
           7+ years building production-ready Android apps for{" "}
-          <strong style={{ color: "#F0EEE8" }}>
-            e-commerce, government platforms, and real-time systems
-          </strong>{" "}
-          deployed across Europe and MENA. Specialized in{" "}
-          <strong style={{ color: "#00D4AA" }}>Kotlin</strong>,{" "}
-          <strong style={{ color: "#00D4AA" }}>KMP</strong>, and{" "}
-          <strong style={{ color: "#00D4AA" }}>Clean Architecture</strong>.
+          <strong>e-commerce, government platforms, and real-time systems</strong>{" "}
+          deployed across Europe & MENA. Specialized in{" "}
+          <span className="accent">Kotlin</span>,{" "}
+          <span className="accent">KMP</span>, and{" "}
+          <span className="accent">Clean Architecture</span>.
         </p>
       </AnimSection>
 
-      <AnimSection delay={340}>
+      <AnimSection delay={480}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 60 }}>
-          <a
-            href="#projects"
-            style={{
-              padding: "12px 28px",
-              borderRadius: 8,
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 700,
-              fontSize: 14,
-              textDecoration: "none",
-              background: "#00D4AA",
-              color: "#0A0A0F",
-            }}
-          >
-            View Projects
-          </a>
-          <a
-            href="mailto:eslamghazy600@gmail.com"
-            style={{
-              padding: "12px 28px",
-              borderRadius: 8,
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 600,
-              fontSize: 14,
-              textDecoration: "none",
-              border: "1.5px solid #00D4AA",
-              color: "#00D4AA",
-            }}
-          >
-            Contact Me
-          </a>
-          <a
-            href="https://portfolio-eslam.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              padding: "12px 28px",
-              borderRadius: 8,
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 600,
-              fontSize: 14,
-              textDecoration: "none",
-              border: "1.5px solid #ffffff18",
-              color: "#8B8B99",
-            }}
-          >
+          <a href="#projects" className="btn btn-primary">View Projects</a>
+          <a href="mailto:eslamghazy600@gmail.com" className="btn btn-outline">Contact Me</a>
+          <a href="https://portfolio-eslam.vercel.app" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
             Portfolio ↗
           </a>
         </div>
       </AnimSection>
 
-      <AnimSection delay={420}>
-        <div style={{ display: "flex", gap: 0, flexWrap: "wrap" }}>
+      <AnimSection delay={600}>
+        <div className="stats">
           {STATS.map((s, i) => (
-            <div
-              key={i}
-              style={{
-                paddingRight: 36,
-                borderRight: i < STATS.length - 1 ? "1px solid #ffffff10" : "none",
-                marginRight: i < STATS.length - 1 ? 36 : 0,
-                marginBottom: 16,
-              }}
-            >
-              <div
-                style={{
-                  fontSize: "clamp(22px, 3vw, 30px)",
-                  fontWeight: 700,
-                  color: "#00D4AA",
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  lineHeight: 1,
-                }}
-              >
-                {s.n}
-              </div>
-              <div
-                style={{
-                  fontSize: 11,
-                  color: "#5A5A6A",
-                  letterSpacing: 1,
-                  marginTop: 4,
-                  textTransform: "uppercase",
-                }}
-              >
-                {s.label}
-              </div>
+            <div key={i} className="stat">
+              <div className="stat-num">{s.n}</div>
+              <div className="stat-label">{s.label}</div>
             </div>
           ))}
         </div>
