@@ -58,7 +58,7 @@ export default function HeroSection() {
           [<>  )</>],
           [<><span className="kw">  fun</span> <span className="fn">build</span>() = ship()</>],
           [<>{"}"}</>],
-          [<><span className="cm">// currently @ Three Pillars</span></>],
+          [<><span className="cm">{"// currently @ Chaara App"}</span></>],
         ].map((line, i) => (
           <div key={i}>{line}</div>
         ))}
@@ -101,9 +101,6 @@ export default function HeroSection() {
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 60 }}>
           <a href="#projects" className="btn btn-primary">View Projects</a>
           <a href="mailto:eslamghazy600@gmail.com" className="btn btn-outline">Contact Me</a>
-          <a href="https://portfolio-eslam.vercel.app" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-            Portfolio ↗
-          </a>
         </div>
       </AnimSection>
 

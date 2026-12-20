@@ -10,14 +10,10 @@ export default function SideBars() {
         <div className="sidebar-line" />
       </div>
       <div className="sidebar right">
-        {[
-          { label: "GitHub", href: "https://github.com/CoderEslam" },
-          { label: "Portfolio", href: "https://portfolio-eslam.vercel.app" },
-        ].map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="sidebar-link">
-            {s.label}
-          </a>
-        ))}
+        <a href="https://github.com/CoderEslam" target="_blank" rel="noopener noreferrer" className="sidebar-link">
+          GitHub
+        </a>
+        <a href="#projects" className="sidebar-link">Projects</a>
         <div className="sidebar-line" />
       </div>
     </>

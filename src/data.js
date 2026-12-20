@@ -12,7 +12,7 @@ export const SKILLS = {
 export const EXPERIENCE = [
   {
     role: "Senior Android Developer", company: "Three Pillars",
-    period: "Oct 2025 – Present", type: "Onsite", color: "#00FFC8", badge: "Current",
+    period: "Oct 2025 – Dec 2026", type: "Onsite", color: "#00FFC8",
     points: [
       "Led architectural redesign of NewsHunt, a global news aggregation platform, implementing modular Clean Architecture.",
       "Reduced application startup time by ~30% through performance profiling, lazy initialization, and thread optimization.",

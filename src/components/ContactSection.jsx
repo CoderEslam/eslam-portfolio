@@ -32,13 +32,8 @@ export default function ContactSection() {
           >
             GitHub
           </a>
-          <a
-            href="https://portfolio-eslam.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ghost"
-          >
-            Portfolio ↗
+          <a href="#projects" className="btn btn-ghost">
+            View Projects
           </a>
         </div>
         <div className="contact-info">
