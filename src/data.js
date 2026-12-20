@@ -54,6 +54,25 @@ export const EXPERIENCE = [
 
 export const PROJECTS = [
   {
+    name: "WaDii", platform: "Android, iOS & Web", type: "Automotive Service Marketplace",
+    desc: "Built Kotlin Multiplatform features for a marketplace that connects drivers with workshops. On the web client, I worked on workshop quote submission and the order details customers use to review spare-parts quotes.",
+    tags: ["Kotlin","KMP","Compose Multiplatform","iOS","Web"],
+    color: "#38BDF8", icon: "🚗", highlight: true,
+    links: [{ label: "Public web source", url: "https://github.com/CoderEslam/WaDii-KMP-Web" }],
+  },
+  {
+    name: "TeacherOnline", platform: "Android, iOS, Web & Backend", type: "Education Operations",
+    desc: "Built shared mobile screens and role-based navigation for an Arabic-first education platform. My work includes right-to-left layouts, attendance, teacher schedules, student exam results, and Spring Boot APIs for scheduling and role-based access.",
+    tags: ["Kotlin","KMP","Compose Multiplatform","iOS","Web","Spring Boot","MySQL"],
+    color: "#4ADE80", icon: "📚", highlight: true,
+  },
+  {
+    name: "Beauty AI", platform: "Android, iOS, Web & Backend", type: "Beauty Marketplace · In Development",
+    desc: "Developing a Kotlin Multiplatform and Spring Boot platform for beauty discovery, shopping, and appointment booking. My work includes role-specific dashboards, provider booking flows, and the AI assistant experience.",
+    tags: ["Kotlin","KMP","Compose Multiplatform","iOS","Web","Spring Boot"],
+    color: "#F472B6", icon: "✨", highlight: true,
+  },
+  {
     name: "NewsHunt", platform: "Android", type: "Global News Aggregation",
     desc: "Scalable news platform with personalized feeds, short reels, and live streaming. Improved startup by 30% and crash-free rate to 99%+.",
     tags: ["Kotlin","Jetpack Compose","Paging 3","ExoPlayer","Dagger-Hilt","Firebase"],
@@ -108,12 +127,6 @@ export const PROJECTS = [
     desc: "Cross-platform food ordering with shared KMP business logic. Dine-in, takeaway, and delivery flows with Google Maps and Apple Maps.",
     tags: ["KMP","Jetpack Compose","SwiftUI","Koin","Ktor Client"],
     color: "#34D399", icon: "🍽️",
-  },
-  {
-    name: "Teacher Online", platform: "Spring Boot", type: "EdTech Backend Platform",
-    desc: "Scalable REST APIs for a live teaching platform — JWT auth, role-based access, class scheduling, and Twilio notifications.",
-    tags: ["Spring Boot","MySQL","JWT","Spring Security","Twilio","JPA"],
-    color: "#4ADE80", icon: "📚",
   },
   {
     name: "E-Commerce Marketplace", platform: "Android", type: "Multi-Vendor Marketplace",
